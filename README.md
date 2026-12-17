@@ -22,7 +22,7 @@ notepad .env.local
 ```
 Remplissez :
 - `DATABASE_URL` : la chaîne de connexion Neon « pooled ».
-- `APP_PASSWORD_HASH` : lancez `npm run hash-password -- "votre mot de passe"` (12 caractères minimum) et collez le résultat.
+- `APP_PASSWORD_HASH` : lancez `npm run hash-password`, tapez votre mot de passe (12 caractères minimum, il ne s'affiche pas) deux fois, puis collez la ligne obtenue. En cas de doute, `npm run check-password` vérifie que le mot de passe correspond au fichier.
 - `SESSION_SECRET` et `CRON_SECRET` : deux valeurs aléatoires **différentes**, générées chacune avec :
   ```powershell
   -join ((48..57)+(65..90)+(97..122) | Get-Random -Count 48 | % {[char]$_})
@@ -69,7 +69,8 @@ Page **Sources** → choisissez *Flux RSS* (le plus simple : collez l'adresse du
 | `npm test` | Tests (connecteur ACPE, pipeline, collecte de bout en bout sur une base en mémoire) |
 | `npm run typecheck` / `npm run lint` / `npm run build` | Vérifications avant livraison |
 | `npm run db:generate` puis `npm run db:migrate` | Après une modification de `src/db/schema.ts` |
-| `npm run hash-password -- "..."` | Générer le hash du mot de passe |
+| `npm run hash-password` | Générer le hash du mot de passe (saisie masquée) |
+| `npm run check-password` | Vérifier qu'un mot de passe correspond à `.env.local` |
 
 ## Organisation du code
 ```

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { parseFeed, parseHtmlList } from "@/connectors/custom";
 import { processOffer } from "@/pipeline/process";
 import { parseLooseDate } from "@/lib/dates";
@@ -52,5 +52,33 @@ describe("sources personnalisées", () => {
     expect(checkPublicHttpUrl("http://192.168.1.1/")).not.toBeNull();
     expect(checkPublicHttpUrl("ftp://site.cg")).not.toBeNull();
     expect(checkPublicHttpUrl("https://site.cg/emplois")).toBeNull();
+  });
+});
+
+describe("protection contre les adresses internes", () => {
+  it("refuse les IP internes, y compris IPv6 et formes déguisées", async () => {
+    const { isPrivateIp } = await import("@/lib/url-safety");
+    for (const ip of ["127.0.0.1", "10.1.2.3", "172.20.0.1", "192.168.0.10", "169.254.169.254", "100.64.0.1", "0.0.0.0", "::1", "::", "fd00::1", "fe80::1", "::ffff:127.0.0.1", "::ffff:7f00:1"]) {
+      expect(isPrivateIp(ip), ip).toBe(true);
+    }
+    for (const ip of ["8.8.8.8", "41.202.217.1", "2001:4860:4860::8888"]) expect(isPrivateIp(ip), ip).toBe(false);
+  });
+
+  it("refuse les adresses internes écrites autrement", () => {
+    for (const u of ["http://[::1]/", "http://[::ffff:127.0.0.1]/", "http://2130706433/", "http://0x7f.0.0.1/", "http://intranet/", "http://app.localhost/", "https://user:pw@site.cg/"]) {
+      expect(checkPublicHttpUrl(u), u).not.toBeNull();
+    }
+  });
+
+  it("refuse une redirection vers une adresse interne", async () => {
+    const { politeFetchText } = await import("@/lib/http");
+    const fetchMock = vi.fn(async () => new Response(null, { status: 302, headers: { location: "http://127.0.0.1/admin" } }));
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      await expect(politeFetchText("https://93.184.215.14/redirige")).rejects.toThrow("adresses internes");
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
