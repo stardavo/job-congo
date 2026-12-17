@@ -508,6 +508,7 @@ job-congo/
 | 2026-12-10 | CV : un PDF par famille de métier (Q-27) ; anonymisation avant IA gratuite acceptée (Q-28) | Décidé |
 | 2026-12-10 | Cadrage finalisé (v0.4) | Décidé |
 | 2026-12-10 | v0.5 : calendrier validé (Q-20) ; hypothèses H-01 à H-06 validées, dont code et base en anglais (H-03) | Décidé |
+| 2026-12-10 | Page **Sources** (RSS et pages HTML de liste, bouton Tester) avancée de la phase 2 à la phase 1 ; l'extraction IA reste en phase 3 | Décidé |
 
 ---
 

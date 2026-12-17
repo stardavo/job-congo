@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>Exemple</title><link>https://exemple.org/</link>
+<item><title>Chargé de communication – Brazzaville</title><link>https://exemple.org/offres/12?utm_source=rss</link>
+<pubDate>Wed, 09 Dec 2026 08:00:00 GMT</pubDate><description><![CDATA[<p>Poste basé à <b>Brazzaville</b>.</p><p>Date limite : 31/12/2026</p>]]></description></item>
+<item><title>Logisticien – Kinshasa</title><link>https://exemple.org/offres/13</link><pubDate>Tue, 08 Dec 2026 08:00:00 GMT</pubDate><description>Poste à Kinshasa (RDC)</description></item>
+<item><title>Sans lien</title></item>
+</channel></rss>
