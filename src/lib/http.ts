@@ -5,6 +5,8 @@ import { assertPublicUrl } from "./url-safety";
 const lastHit = new Map<string, number>();
 export const MIN_DELAY_MS = 2500;
 export const MAX_REDIRECTS = 5;
+// Accepte aussi les flux RSS/Atom : certains sites (ex. ReliefWeb) refusent ou détournent une demande « HTML seulement ».
+export const ACCEPT = "text/html,application/xhtml+xml,application/rss+xml,application/atom+xml,application/xml;q=0.9,*/*;q=0.8";
 export const MAX_BYTES = 5 * 1024 * 1024; // 5 Mo : largement assez pour une page de liste d'offres
 
 export function userAgent() {
@@ -41,7 +43,7 @@ export async function politeFetchText(url: string): Promise<string> {
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     lastHit.set(host, Date.now());
     const res = await fetch(current, {
-      headers: { "User-Agent": userAgent(), Accept: "text/html,application/xhtml+xml" },
+      headers: { "User-Agent": userAgent(), Accept: ACCEPT },
       signal: AbortSignal.timeout(20_000),
       cache: "no-store",
       redirect: "manual", // on suit les redirections nous-mêmes pour vérifier chaque adresse
